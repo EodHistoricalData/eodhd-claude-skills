@@ -1526,5 +1526,28 @@
     "aliases": [],
     "response_family": "fundamentals",
     "doc_path": "references/endpoints/insider-transactions.md"
+  },
+  {
+    "id": "congressional-trades",
+    "path": "/congressional-trades",
+    "transport": "rest",
+    "support_tier": "documented",
+    "client_endpoint": null,
+    "required_params": [],
+    "optional_params": [
+      "symbol",
+      "chamber",
+      "bioguide_id",
+      "transaction_type",
+      "transaction_date_from",
+      "transaction_date_to",
+      "disclosure_date_from",
+      "disclosure_date_to",
+      "page[offset]",
+      "page[limit]"
+    ],
+    "aliases": [],
+    "response_family": "fundamentals",
+    "doc_path": "references/endpoints/congressional-trades.md"
   }
 ]
