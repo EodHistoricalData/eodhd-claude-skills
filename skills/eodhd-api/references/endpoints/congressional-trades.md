@@ -18,9 +18,9 @@ Returns US Congress stock-trade disclosures filed under the STOCK Act, collected
 | Parameter | Required | Type | Description |
 |-----------|----------|------|-------------|
 | api_token | Yes | string | Your API key |
-| symbol | No | string | Filter by a single ticker symbol, e.g. AAPL |
+| symbol | No | string | Filter by a single ticker as listed in the filing, e.g. AAPL or BRK.B. No exchange suffix: AAPL.US matches nothing |
 | chamber | No | string | Filter by chamber: senate or house |
-| bioguide_id | No | string | Filter by member Bioguide ID, e.g. S000250 (one letter + six digits) |
+| bioguide_id | No | string | Filter by member Bioguide ID, e.g. S000250 (one uppercase letter + six digits) |
 | transaction_type | No | string | One or more of purchase, sale, exchange (comma-separated for multiple) |
 | transaction_date_from | No | string (YYYY-MM-DD) | Earliest transaction date, inclusive |
 | transaction_date_to | No | string (YYYY-MM-DD) | Latest transaction date, inclusive (on or after transaction_date_from) |
@@ -44,8 +44,9 @@ Filters are passed as flat query keys (e.g. `chamber=senate`), not `filter[...]`
         "last_name": "Whitehouse",
         "full_name": "Sheldon Whitehouse",
         "office": "Whitehouse, Sheldon (Senator)",
-        "state": null,
-        "party": null,
+        "state": "RI",
+        "party": "Democrat",
+        "caucus": "Democrat",
         "district": null
       },
       "asset": {
@@ -72,8 +73,8 @@ Filters are passed as flat query keys (e.g. `chamber=senate`), not `filter[...]`
       }
     }
   ],
-  "meta": { "total": 44604, "page": { "offset": 0, "limit": 20 } },
-  "links": { "next": "https://eodhd.com/api/congressional-trades?page[offset]=20&page[limit]=20" }
+  "meta": { "total": 54089, "page": { "offset": 0, "limit": 20 } },
+  "links": { "next": "/api/congressional-trades?page%5Boffset%5D=20&page%5Blimit%5D=20" }
 }
 ```
 
@@ -85,7 +86,7 @@ Filters are passed as flat query keys (e.g. `chamber=senate`), not `filter[...]`
 |-------|------|-------------|
 | data | array | Array of trade records |
 | meta | object | total (record count for the filter) and page (offset, limit) |
-| links | object | next page URL, or null on the last page |
+| links | object | next: path of the next page, relative to https://eodhd.com, or null on the last page |
 
 **Data item fields:**
 
@@ -96,20 +97,21 @@ Filters are passed as flat query keys (e.g. `chamber=senate`), not `filter[...]`
 | member.first_name | string | Member first name |
 | member.last_name | string | Member last name |
 | member.full_name | string | Member full name as filed |
-| member.office | string or null | Office label from the source filing |
+| member.office | string or null | Office label from the source filing; null for House members |
 | member.state | string or null | Two-letter US state code, when available |
-| member.party | string or null | Political party, when available |
+| member.party | string or null | Party on the transaction date (Democrat, Republican, Independent), when available |
+| member.caucus | string or null | Party the member caucuses with on the transaction date; differs from party for independents |
 | member.district | integer or null | House district number; null for senators |
 | asset.symbol | string or null | Ticker symbol; null for assets without a ticker |
 | asset.description | string | Asset description as filed |
-| asset.asset_type | string | Normalised asset class (Stock, Bond, Other) |
+| asset.asset_type | string | Normalised asset class (Stock, StockOption, Bond, MutualFund, Other) |
 | transaction.type | string | purchase, sale, or exchange |
 | transaction.transaction_date | string (YYYY-MM-DD) | Date the trade took place |
 | transaction.disclosure_date | string (YYYY-MM-DD) | Date the trade was disclosed |
-| transaction.owner | string or null | Self, Spouse, or Joint |
-| transaction.amount_range | string | Disclosed amount band, as filed |
-| transaction.amount_low | number or null | Lower bound of the amount range, USD |
-| transaction.amount_high | number or null | Upper bound of the amount range, USD |
+| transaction.owner | string or null | Self, Spouse, Joint, or Child |
+| transaction.amount_range | string | Disclosed amount band, as filed; can be open-ended (Over $50,000,000) or Unknown |
+| transaction.amount_low | number or null | Lower bound of the amount range, USD; null when it cannot be derived |
+| transaction.amount_high | number or null | Upper bound of the amount range, USD; null for open-ended or unknown amounts |
 | transaction.days_to_disclose | integer | Days between transaction and disclosure |
 | transaction.is_late | boolean | True if the filing missed the 45-day STOCK Act window |
 | transaction.comment | string or null | Free-text note from the filing |
