@@ -45,13 +45,36 @@ Source of truth: `registry/capabilities.json`. Regenerate with `python registry/
 | `ust-real-yield-rates` | rest | `/ust/real-yield-rates` | rates | [ust-real-yield-rates.md](../../references/endpoints/ust-real-yield-rates.md) |
 | `ust-yield-rates` | rest | `/ust/yield-rates` | rates | [ust-yield-rates.md](../../references/endpoints/ust-yield-rates.md) |
 
-## fallback (1)
+## fallback (24)
 
 | id | transport | path | response_family | doc |
 |---|---|---|---|---|
+| `credit-risk-cds-market-aggregates` | rest | `/credit-risk/cds-market/aggregates` | risk-report | [credit-risk-cds-market-aggregates.md](../../references/endpoints/credit-risk-cds-market-aggregates.md) |
+| `credit-risk-corporate-cmdi` | rest | `/credit-risk/corporate/cmdi` | risk-report | [credit-risk-corporate-cmdi.md](../../references/endpoints/credit-risk-corporate-cmdi.md) |
+| `credit-risk-corporate-hqm-yields` | rest | `/credit-risk/corporate/hqm-yields` | risk-report | [credit-risk-corporate-hqm-yields.md](../../references/endpoints/credit-risk-corporate-hqm-yields.md) |
+| `credit-risk-sovereign-cds-spreads` | rest | `/credit-risk/sovereign/cds-spreads` | risk-report | [credit-risk-sovereign-cds-spreads.md](../../references/endpoints/credit-risk-sovereign-cds-spreads.md) |
+| `credit-risk-sovereign-credit-ratings` | rest | `/credit-risk/sovereign/credit-ratings` | risk-report | [credit-risk-sovereign-credit-ratings.md](../../references/endpoints/credit-risk-sovereign-credit-ratings.md) |
+| `credit-risk-sovereign-default-spreads` | rest | `/credit-risk/sovereign/default-spreads` | risk-report | [credit-risk-sovereign-default-spreads.md](../../references/endpoints/credit-risk-sovereign-default-spreads.md) |
+| `credit-risk-sovereign-risk-premium` | rest | `/credit-risk/sovereign/risk-premium` | risk-report | [credit-risk-sovereign-risk-premium.md](../../references/endpoints/credit-risk-sovereign-risk-premium.md) |
 | `index-components` | rest | `/fundamentals/{index}` | fundamentals | [index-components.md](../../references/endpoints/index-components.md) |
+| `rates-policy-rates` | rest | `/rates/policy-rates` | rates | [rates-policy-rates.md](../../references/endpoints/rates-policy-rates.md) |
+| `rates-reference-rates` | rest | `/rates/reference-rates` | rates | [rates-reference-rates.md](../../references/endpoints/rates-reference-rates.md) |
+| `real-estate-countries` | rest | `/real-estate/countries` | listing | [real-estate-countries.md](../../references/endpoints/real-estate-countries.md) |
+| `real-estate-detailed-property-prices` | rest | `/real-estate/{code}/detailed` | time-series | [real-estate-detailed-property-prices.md](../../references/endpoints/real-estate-detailed-property-prices.md) |
+| `real-estate-detailed-series` | rest | `/real-estate/{code}/detailed/series` | listing | [real-estate-detailed-series.md](../../references/endpoints/real-estate-detailed-series.md) |
+| `real-estate-selected-property-prices` | rest | `/real-estate/{code}` | time-series | [real-estate-selected-property-prices.md](../../references/endpoints/real-estate-selected-property-prices.md) |
+| `sanctions-entities` | rest | `/sanctions/entities` | reference | [sanctions-entities.md](../../references/endpoints/sanctions-entities.md) |
+| `sanctions-programs` | rest | `/sanctions/programs` | reference | [sanctions-programs.md](../../references/endpoints/sanctions-programs.md) |
+| `sanctions-sources` | rest | `/sanctions/sources` | reference | [sanctions-sources.md](../../references/endpoints/sanctions-sources.md) |
+| `sanctions-vessels` | rest | `/sanctions/vessels` | reference | [sanctions-vessels.md](../../references/endpoints/sanctions-vessels.md) |
+| `sec-filings` | rest | `/sec-filings/{symbol}` | fundamentals | [sec-filings-api.md](../../references/endpoints/sec-filings-api.md) |
+| `sec-filings-10k` | rest | `/sec-filings/{symbol}/10k` | fundamentals | [sec-filings-api.md](../../references/endpoints/sec-filings-api.md) |
+| `sec-filings-10q` | rest | `/sec-filings/{symbol}/10q` | fundamentals | [sec-filings-api.md](../../references/endpoints/sec-filings-api.md) |
+| `sec-filings-8k` | rest | `/sec-filings/{symbol}/8k` | fundamentals | [sec-filings-api.md](../../references/endpoints/sec-filings-api.md) |
+| `sec-filings-form4` | rest | `/sec-filings/{symbol}/form4` | fundamentals | [insider-transactions.md](../../references/endpoints/insider-transactions.md) |
+| `spreads-funding-stress` | rest | `/spreads/funding-stress` | rates | [spreads-funding-stress.md](../../references/endpoints/spreads-funding-stress.md) |
 
-## documented (37)
+## documented (38)
 
 | id | transport | path | response_family | doc |
 |---|---|---|---|---|
@@ -79,6 +102,7 @@ Source of truth: `registry/capabilities.json`. Regenerate with `python registry/
 | `praams-risk-scoring-by-ticker` | rest | `/mp/praams/analyse/equity/ticker/{ticker}` | risk-report | [praams-risk-scoring-by-ticker.md](../../references/endpoints/praams-risk-scoring-by-ticker.md) |
 | `praams-smart-investment-screener-bond` | rest | `/mp/praams/explore/bond` | risk-report | [praams-smart-investment-screener-bond.md](../../references/endpoints/praams-smart-investment-screener-bond.md) |
 | `praams-smart-investment-screener-equity` | rest | `/mp/praams/explore/equity` | risk-report | [praams-smart-investment-screener-equity.md](../../references/endpoints/praams-smart-investment-screener-equity.md) |
+| `realtime-minute-bars` | rest | `/history` | time-series | [realtime-minute-bars.md](../../references/endpoints/realtime-minute-bars.md) |
 | `stock-market-logos` | rest | `/logo/{symbol}` | reference | [stock-market-logos.md](../../references/endpoints/stock-market-logos.md) |
 | `stock-market-logos-svg` | rest | `/logo-svg/{symbol}` | reference | [stock-market-logos-svg.md](../../references/endpoints/stock-market-logos-svg.md) |
 | `stocks-from-search` | rest | `/search/{query_string}` | listing | [stocks-from-search.md](../../references/endpoints/stocks-from-search.md) |
