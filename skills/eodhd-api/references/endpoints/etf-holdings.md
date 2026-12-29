@@ -37,15 +37,16 @@ Envelope: `{"data": {...}, "meta": [], "links": []}`. `meta` and `links` are emp
       "Net_Assets": 0, "Report_Date": "YYYY-MM-DD", "Source": "nport",
       "Is_Complete": true, "Mapped_Weight_%": 0, "Filed_Positions_Count": 23
     },
-    "Holdings": {
-      "XOM.US": {
+    "Holdings": [
+      {
         "Code": "XOM", "Exchange": "US", "Name": "...", "Sector": "Energy",
         "Industry": "...", "Country": "United States", "Country_Code": "US",
         "Region": "North America", "Assets_%": 0, "Shares": 0, "Value_USD": 0,
-        "Contract_Code": null
+        "Contract_Code": null, "Asset_Category": "EC", "Payoff_Profile": "Long",
+        "Maturity_Date": null, "Coupon_Rate": null, "Currency": "USD"
       }
-    },
-    "Top_10_Holdings": { "XOM.US": { "...": "same shape as Holdings" } },
+    ],
+    "Top_10_Holdings": [ { "...": "same shape as Holdings" } ],
     "Holdings_Count": 23,
     "Asset_Allocation": {
       "Cash": { "Long_%": 0, "Short_%": 0, "Net_Assets_%": 0 },
@@ -76,35 +77,40 @@ Values above are placeholders; the types are what matter.
 | Type | string | Always `ETF` |
 | Name | string | Fund name |
 | Exchange | string | Always `US` |
-| Issuer | string | Fund issuer |
+| Issuer | string or null | Fund issuer |
 | Fund_Type | string | `etf` |
 | Net_Assets | number | Net assets, USD |
 | Report_Date | string (date) | End of the filing period, not the request date |
 | Source | string | `nport` |
 | Is_Complete | boolean | Whether the position list is complete |
-| Mapped_Weight_% | number | Share of fund weight whose positions have a ticker |
+| Mapped_Weight_% | number or null | Share of fund weight whose positions have a ticker |
 | Filed_Positions_Count | integer | Positions in the filing itself |
 
 ### `Holdings` and `Top_10_Holdings`
 
-`Holdings` is an object keyed by position key (`CODE.EXCHANGE`, for example `NVDA.US`, `ASML.AS`). A position without a ticker gets another opaque key, possibly with a `~` suffix; **treat keys as opaque**. `Top_10_Holdings` has the same shape (ten largest).
+`Holdings` is a **list** of positions, largest weight first. Find a listed position by `Code` and `Exchange` (for example `NVDA` and `US`, `ASML` and `AS`). `Top_10_Holdings` has the same shape (ten largest).
 
 | Field | Type | Description |
 |-------|------|-------------|
 | Code | string or null | Ticker code |
 | Exchange | string or null | Exchange code |
-| Name | string | Security name |
+| Name | string or null | Security name |
 | Sector | string or null | Sector |
 | Industry | string or null | Industry |
-| Country | string | Country name (for example United States) |
-| Country_Code | string | Two-letter country code |
+| Country | string or null | Country name (for example United States) |
+| Country_Code | string or null | Two-letter country code |
 | Region | string or null | World region |
 | Assets_% | number | Weight in percent; can be negative; the sum can be above or below 100 |
 | Shares | number | Shares held |
 | Value_USD | number | Position value, USD |
 | Contract_Code | string or null | Option or other derivative contract identifier |
+| Asset_Category | string or null | Asset category code from the filing, for example `EC` (common equity), `DBT` (debt) |
+| Payoff_Profile | string or null | `Long`, `Short` or another value from the filing |
+| Maturity_Date | string (date) or null | Maturity date of a debt position |
+| Coupon_Rate | number or null | Annual coupon rate of a debt position, percent |
+| Currency | string or null | Currency code of the position |
 
-**Edge case:** for a fund with no positions (for example `GAID`) `Holdings` is an empty list `[]`, not an object. Handle both types.
+For a fund with no positions (for example `GAID`) `Holdings` is an empty list.
 
 `Holdings_Count` is the number of entries in `Holdings`. Lots of one security are summed, so it can be below `Filed_Positions_Count`.
 
@@ -140,7 +146,7 @@ python eodhd_client.py --endpoint etf/holdings --symbol XLE
 |-------------|---------|-------------|
 | **200** | OK | Request succeeded. |
 | **401** | Unauthorized | Plain text body `Unauthenticated`: missing or invalid token. |
-| **403** | Forbidden | Plain text: the plan does not include this API. |
+| **403** | Forbidden | Plain text: the plan does not include this API, or the demo token was used for a ticker other than `VTI`. |
 | **404** | Not Found | Fund not covered; see the codes below. Costs 10 API calls. |
 | **422** | Unprocessable | Ticker is not US-listed. |
 | **429** | Too Many Requests | Rate limit of the plan. |

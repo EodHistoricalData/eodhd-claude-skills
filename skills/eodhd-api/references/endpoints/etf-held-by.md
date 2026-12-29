@@ -15,7 +15,7 @@ Reverse lookup for the ETF Holdings API: given a security, list the **US-listed 
 
 The looked-up security can be a US ticker (`NVDA`, `XOM`) or a foreign ticker with an exchange suffix (`ASML.AS`). The funds in the result are always US-listed ETFs. For the full portfolio of one fund, see `etf-holdings.md`.
 
-Available on the Fundamentals Data Feed and All-In-One plans. Each request costs **10 API calls**. **The demo token returns 403 here** (unlike `etf/holdings` for `VTI`). There is no `fmt` parameter.
+Available on the Fundamentals Data Feed and All-In-One plans. Each request costs **10 API calls**. The demo token works for `VTI` only; other tickers return 403. There is no `fmt` parameter.
 
 ## Parameters
 
@@ -38,13 +38,13 @@ Available on the Fundamentals Data Feed and All-In-One plans. Each request costs
     ]
   },
   "meta": { "total": 791, "offset": 0, "limit": 3 },
-  "links": { "next": "/api/etf/security/NVDA/held-by?page[offset]=3&page[limit]=3" }
+  "links": { "next": "/api/etf/security/NVDA/held-by?page%5Boffset%5D=3&page%5Blimit%5D=3" }
 }
 ```
 
 | Field | Type | Description |
 |-------|------|-------------|
-| data.security | object | `ticker`, `exchange`, `name` of the looked-up security |
+| data.security | object | `ticker`, `exchange`, `name` of the looked-up security (`name` can be null) |
 | data.held_by_count | integer | Number of funds that hold it |
 | data.funds[].ticker | string | Fund ticker |
 | data.funds[].name | string | Fund name |
@@ -61,10 +61,10 @@ Available on the Fundamentals Data Feed and All-In-One plans. Each request costs
 
 ```bash
 # Top 3 funds by weight that hold NVDA
-curl "https://eodhd.com/api/etf/security/NVDA/held-by?api_token=YOUR_TOKEN&page[offset]=0&page[limit]=3"
+curl "https://eodhd.com/api/etf/security/NVDA/held-by?api_token=YOUR_TOKEN&page%5Boffset%5D=0&page%5Blimit%5D=3"
 
 # Foreign security
-curl "https://eodhd.com/api/etf/security/ASML.AS/held-by?api_token=YOUR_TOKEN&page[limit]=3"
+curl "https://eodhd.com/api/etf/security/ASML.AS/held-by?api_token=YOUR_TOKEN&page%5Blimit%5D=3"
 
 # Using the helper client
 python eodhd_client.py --endpoint etf/held-by --symbol XOM --limit 3 --offset 0
@@ -82,7 +82,7 @@ python eodhd_client.py --endpoint etf/held-by --symbol XOM --limit 3 --offset 0
 |-------------|---------|-------------|
 | **200** | OK | Request succeeded. |
 | **401** | Unauthorized | Plain text body `Unauthenticated`: missing or invalid token. |
-| **403** | Forbidden | Plain text: the plan does not include this API, or the demo token was used. |
+| **403** | Forbidden | Plain text: the plan does not include this API, or the demo token was used for a ticker other than `VTI`. |
 | **404** | Not Found | Unknown ticker. JSON error body, without a `code` field on this endpoint. |
 | **422** | Unprocessable | Invalid paging, for example `{"errors":{"page.limit":["The page.limit may not be greater than 5000."]}}` |
 | **429** | Too Many Requests | Rate limit of the plan. |
